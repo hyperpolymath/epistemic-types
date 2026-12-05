@@ -24,6 +24,8 @@ expected_source_modules=(
   src/EpistemicTypes/Kripke/Dependence.agda
   src/EpistemicTypes/Kripke/Frame.agda
   src/EpistemicTypes/Kripke/Indexed.agda
+  src/EpistemicTypes/Kripke/NullDisclosure.agda
+  src/EpistemicTypes/Kripke/ObserverSortal.agda
   src/EpistemicTypes/Kripke/Observers.agda
   src/EpistemicTypes/Kripke/Residual.agda
   src/EpistemicTypes/Kripke/Socratic.agda
@@ -47,6 +49,7 @@ expected_rejection_fixtures=(
   tests/reject/BeliefIsKnowledge.agda
   tests/reject/ClassBlindProvesBlind.agda
   tests/reject/CollidingPartialRecovery.agda
+  tests/reject/EqualViewsMergeObservers.agda
   tests/reject/FakeFreshness.agda
   tests/reject/FinalStateProvesNoTouch.agda
   tests/reject/ForgedAcceptance.agda
@@ -59,6 +62,7 @@ expected_rejection_fixtures=(
   tests/reject/MismatchedSource.agda
   tests/reject/ObserverRevealsSecret.agda
   tests/reject/OffImageStatusHidden.agda
+  tests/reject/OutputModelProvesTimeModel.agda
   tests/reject/PartialSuccessProvesImage.agda
   tests/reject/PeerKnowsOtherPart.agda
   tests/reject/QueryIgnoresCollision.agda

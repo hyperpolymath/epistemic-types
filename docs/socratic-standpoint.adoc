@@ -4,8 +4,10 @@
 
 A standpoint can know that something observes it. It can also know that it
 knows nothing of the view that the observer has of it. This note gives the
-exact scope of `src/EpistemicTypes/Kripke/Socratic.agda` (ledger row SS-1) and
-of `src/EpistemicTypes/Kripke/Observers.agda` (ledger rows SS-2 and SS-3).
+exact scope of `src/EpistemicTypes/Kripke/Socratic.agda` (ledger row SS-1),
+of `src/EpistemicTypes/Kripke/Observers.agda` (ledger rows SS-2 and SS-3),
+of `src/EpistemicTypes/Kripke/ObserverSortal.agda` (ledger row SS-4) and
+of `src/EpistemicTypes/Kripke/NullDisclosure.agda` (ledger row SS-5).
 
 == What is proved
 
@@ -63,10 +65,9 @@ first part and the right role sees the second part.
 * `left-knows-own`, `right-knows-own`: each role knows its own part.
 * `left-cannot-know-right`, `right-cannot-know-left`: given two distinct
   values of the other part, a role cannot know that part.
-* `socratic-left`, `socratic-right`: given two distinct values of the other
-  part, each role knows that it does not know that part.
-* `left-not-above-right`, `right-not-above-left`: given two distinct values
-  of the other part, neither role knows everything that the other role knows.
+* `socratic-left`, `socratic-right`: each role knows that it does not know.
+* `left-not-above-right`, `right-not-above-left`: neither role knows
+  everything that the other role knows.
 * `jointly-fixed`: states that both roles cannot tell apart are equal. Two
   views that each hide a part can show everything together.
 
@@ -78,6 +79,40 @@ noninterference theorem. `secret-types` owns noninterference for a lattice of
 observers. `choreographic-types` owns the party-indexed frame for protocols.
 This repository imports neither.
 
+== Counting observers: the observer sortal
+
+A frame says what each standpoint can tell apart. It does not say how many
+observers there are. Two standpoints with equal views can be one observer that
+is presented twice, or two observers. `Kripke/ObserverSortal.agda` (row SS-4)
+settles the count with a declared identity token.
+
+* `ObserverSortal F`: a token for each standpoint of the frame `F`, a decision
+  procedure for token equality, and the field `coherent`: equal tokens imply
+  equal views.
+* `Same`, `same-refl`, `same-sym`, `same-trans`: two standpoints are the same
+  observer when their tokens are equal. This relation is an equivalence.
+* `same→view`: the same observer has equal views in both directions.
+* `weight`, `same-weight`, `distinct-weight`: the weight of two presentations
+  is 1 when they are the same observer, and 2 when they are not.
+* `doubling-adds-nothing`: one standpoint that is presented twice has
+  weight 1.
+* `twins`, `twins-view-equal`, `counted-as-two`, `counted-as-one`: on one
+  frame with two standpoints and equal views, the sortal `twoObservers` gives
+  weight 2 and the sortal `oneObserver` gives weight 1. Thus the count comes
+  from the declared tokens, not from the views.
+
+The fixture `tests/reject/EqualViewsMergeObservers.agda` checks the negative
+side. Its valid prefix accepts that the two views are equal. The attempt to
+conclude that the two standpoints are the same observer is rejected.
+
+The term "sortal" follows `invariant-path`
+`docs/decisions/0001-the-sortal-layer.adoc` (ADR-0001) at commit
+`34221f66ad2f116e5ceb695c8020b6bdd5b8d4c9`. There, a sortal supplies a
+criterion of identity and a principle of counting, and the weight of two
+presentations is 2 or 1 according to whether they are one argument. This
+repository does not import `invariant-path` and does not change it. The link
+is documentary.
+
 == What is not claimed
 
 * `Holds` is not factive. A residual frame is Euclidean and transitive, and it
@@ -85,12 +120,17 @@ This repository imports neither.
 * A class-level claim is only as strong as its declared class. The constant
   class makes `ClassBlind` true for every recovery.
 * `Blind` quantifies over every observation type, so it is in `Set₁`.
-* Nothing here counts observers or gives a criterion of identity for them.
-  Equal views do not make two observers one.
+* The identity token of an observer sortal is declared. Nothing here proves
+  that a token is honest or that it cannot be forged. Equal views do not make
+  two observers one.
+* The weight covers two presentations only. Nothing here counts a list or a
+  set of observers.
 * Nothing here models an observer that persists across observations.
 * No theorem links the rank frame or the peer frame to `Blind`.
+* The restated `is-OND` is a copy by hand. No tool compares it with the
+  definition in `absolute-zero`.
 
-== Documentary link: Observational Null Disclosure
+== Observational Null Disclosure: restatement and link
 
 `absolute-zero` defines OND in `proofs/agda/OND.agda` at commit
 `00ae6fb462ebf50866eac9821f9b61bc8a72f307`:
@@ -107,12 +147,39 @@ declared part. `Blind` is the case where the standpoint declares nothing about
 the view. `constantClassBlind` is the matching caution: a weak declared model
 makes the property empty.
 
-This is a comparison of two definitions by a reader. This repository does not
-import `absolute-zero`, and no theorem here mentions `is-OND`. A restatement
-of `is-OND` with a proved link to `Blind` is an open obligation in
-`PROOF-STATUS.adoc`. OND-6 (conditional composition) is open in
-`absolute-zero`; the persistent observer is near that problem and is also
-open here.
+`Kripke/NullDisclosure.agda` (row SS-5) makes this comparison a theorem. Part
+1 of that module restates `Memory`, `inj`, `Op`, `Exec`, `run`, `is-OND`,
+`O-out`, `O-time` and `O-all` with builtins only. The original uses
+agda-stdlib, which this repository does not permit. The restatement was made
+by hand, and this repository does not import `absolute-zero`.
+
+Part 2 reads an operation `o` as the query `exec o` on an input (secret,
+public). Two inputs are related (`SamePublic`) when their public parts are
+equal. For every recovery `rec` of that query:
+
+* `ond→ni` and `ni→ond`: a declared model `O` is OND exactly when the view
+  `mapMaybe O` is noninterferent.
+* `blind→ond`: `Blind` gives OND under every observation model.
+* `ond-all→blind`: OND under `O-all`, the model that shows the whole
+  execution, gives `Blind`.
+* `classBlind→ond`: `ClassBlind 𝒞` gives OND under `O` when the class `𝒞`
+  contains the view `mapMaybe O`.
+
+Part 3 shows that Part 2 is not empty. `execRecovery` gives a recovery for
+every operation: the public input is visible and the secret is the residue.
+`skipBlind` shows that the operation that does nothing is `Blind`. The
+operation `leaky-cno` changes no state, and its time is the secret.
+`leakyOutOND` accepts it for the output model, `leakyNotTimeOND` rejects it
+for the time model, and `leakyNotBlind` shows that it is not `Blind`.
+
+The fixture `tests/reject/OutputModelProvesTimeModel.agda` checks the negative
+side. Its valid prefix accepts the claim for the output model. The same proof
+for the time model is rejected.
+
+Only OND-1 (the definition) is restated. OND-2 to OND-5 are not restated
+here, although `skipBlind` and `leaky-cno` are near OND-2 and OND-3. OND-6
+(conditional composition) is open in `absolute-zero`; the persistent observer
+is near that problem and is also open here.
 
 == Related work in the estate
 
