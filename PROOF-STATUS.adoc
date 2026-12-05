@@ -34,15 +34,14 @@ fixtures). The third part adds `Kripke/ObserverSortal.agda` and the
 https://github.com/hyperpolymath/epistemic-types/actions/runs/47500732192[47500732192]
 passed for it on commit `80492a8` with Agda 2.6.4.3 (34 source modules, 28
 fixtures). The fourth part adds `Kripke/NullDisclosure.agda` and the
-`OutputModelProvesTimeModel` fixture with its valid prefix. The fourth part is
-*not yet AGDA-VERIFIED* under the pinned Agda 2.6.4.3. Its author checked it
-with Agda 2.6.3 only: the policy gate, the strict pass over all 35 source
-modules, all 29 semantic rejections, 12 valid prefixes and four mutation
-controls passed. The warning-location audit in `tests/check-proofs.sh` is
-specific to 2.6.4.3 and was not reproduced with 2.6.3. The hosted Proof
-Safety run on the pull request of the fourth part is its receipt. Exact scope
-is in link:docs/socratic-standpoint.adoc[]. The following paragraphs are
-receipts for the preceding corpus.
+`OutputModelProvesTimeModel` fixture with its valid prefix. Proof Safety run
+https://github.com/hyperpolymath/epistemic-types/actions/runs/47501498319[47501498319]
+passed for it on commit `fdc58cd` with Agda 2.6.4.3 (35 source modules, 29
+fixtures). Proof Safety run
+https://github.com/hyperpolymath/epistemic-types/actions/runs/47514208989[47514208989]
+passed for the same tree on `main` at commit `28a735d`. Exact scope is in
+link:docs/socratic-standpoint.adoc[]. The following paragraphs are receipts
+for the preceding corpus.
 
 The query/observer/sufficiency extension is locally *AGDA-VERIFIED*: 31 source
 modules, 24 semantic rejections, five new valid-prefix controls, four mutation
@@ -331,8 +330,8 @@ external runtime or an unlisted mathematical correspondence.
   run 47497853121. `LowKnowsAbove` and `PeerKnowsOtherPart` and their valid
   prefixes passed in hosted run 47499177427. `EqualViewsMergeObservers` and
   its valid prefix passed in hosted run 47500732192.
-  `OutputModelProvesTimeModel` and its valid prefix were checked with Agda
-  2.6.3 on 2026-12-05 and await the hosted 2.6.4.3 run
+  `OutputModelProvesTimeModel` and its valid prefix passed in hosted run
+  47501498319.
 | `tests/check-rejections.sh`, `tests/reject/*.agda`
 
 | C-2
@@ -454,7 +453,7 @@ external runtime or an unlisted mathematical correspondence.
   model, is not OND for the time model, and is not `Blind`. No tool compares
   the restatement with the original text. OND-2 to OND-6 are not restated: no
   composition of operations and no persistent observer.
-| PROVEN: Agda 2.6.3 local check 2026-12-05; hosted 2.6.4.3 run pending
+| PROVEN: hosted run 47501498319 on `fdc58cd`, Agda 2.6.4.3
 | `Kripke/NullDisclosure.agda`; link:docs/socratic-standpoint.adoc[scope and
   the source of the restatement]
 
