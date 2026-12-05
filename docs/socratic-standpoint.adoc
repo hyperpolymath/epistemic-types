@@ -63,9 +63,10 @@ first part and the right role sees the second part.
 * `left-knows-own`, `right-knows-own`: each role knows its own part.
 * `left-cannot-know-right`, `right-cannot-know-left`: given two distinct
   values of the other part, a role cannot know that part.
-* `socratic-left`, `socratic-right`: each role knows that it does not know.
-* `left-not-above-right`, `right-not-above-left`: neither role knows
-  everything that the other role knows.
+* `socratic-left`, `socratic-right`: given two distinct values of the other
+  part, each role knows that it does not know that part.
+* `left-not-above-right`, `right-not-above-left`: given two distinct values
+  of the other part, neither role knows everything that the other role knows.
 * `jointly-fixed`: states that both roles cannot tell apart are equal. Two
   views that each hide a part can show everything together.
 

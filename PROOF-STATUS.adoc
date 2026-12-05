@@ -28,7 +28,7 @@ fixtures). The second part adds `Kripke/Observers.agda` and the fixtures
 `LowKnowsAbove` and `PeerKnowsOtherPart` with their valid prefixes. The second
 part is *not yet AGDA-VERIFIED* under the pinned Agda 2.6.4.3. Its author
 checked it with Agda 2.6.3 only: the policy gate, the strict pass over all 33
-source modules, all 27 semantic rejections, eight valid prefixes and four
+source modules, all 27 semantic rejections, ten valid prefixes and four
 mutation controls passed. The warning-location audit in `tests/check-proofs.sh`
 is specific to 2.6.4.3 and was not reproduced with 2.6.3. The hosted Proof
 Safety run on the pull request of the second part is its receipt. Exact scope
