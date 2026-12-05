@@ -6,11 +6,11 @@
 
 [abstract]
 This is the current, source-anchored verification record for the Agda
-formalisation. The authoritative positive tree contains *33 source modules* and
-the negative-control manifest contains *27 expected-rejection fixtures*. The
+formalisation. The authoritative positive tree contains *34 source modules* and
+the negative-control manifest contains *28 expected-rejection fixtures*. The
 query/observer/sufficiency extension adds six modules and five fixtures to the
 preceding 25-module/19-fixture corpus, retaining four isolated mutation controls.
-The Socratic standpoint extension adds two modules and three fixtures to that
+The Socratic standpoint extension adds three modules and four fixtures to that
 31-module/24-fixture corpus. The
 source is constructive, builtins-only, map-only at its base interface, and has
 no postulates or proof escape hatches. Exact theorem scope and trust boundaries
@@ -19,19 +19,24 @@ not current inventory.
 
 == Status vocabulary
 
-The Socratic standpoint extension (2026-12-05) has two parts. The first part
+The Socratic standpoint extension (2026-12-05) has three parts. The first part
 adds `Kripke/Socratic.agda` and the `ClassBlindProvesBlind` fixture with its
 valid prefix. Proof Safety run
 https://github.com/hyperpolymath/epistemic-types/actions/runs/47497853121[47497853121]
 passed for it on commit `64f7cfc` with Agda 2.6.4.3 (32 source modules, 25
 fixtures). The second part adds `Kripke/Observers.agda` and the fixtures
-`LowKnowsAbove` and `PeerKnowsOtherPart` with their valid prefixes. The second
-part is *not yet AGDA-VERIFIED* under the pinned Agda 2.6.4.3. Its author
-checked it with Agda 2.6.3 only: the policy gate, the strict pass over all 33
-source modules, all 27 semantic rejections, eight valid prefixes and four
-mutation controls passed. The warning-location audit in `tests/check-proofs.sh`
-is specific to 2.6.4.3 and was not reproduced with 2.6.3. The hosted Proof
-Safety run on the pull request of the second part is its receipt. Exact scope
+`LowKnowsAbove` and `PeerKnowsOtherPart` with their valid prefixes. Proof
+Safety run
+https://github.com/hyperpolymath/epistemic-types/actions/runs/47499177427[47499177427]
+passed for it on commit `d1f0bde` with Agda 2.6.4.3 (33 source modules, 27
+fixtures). The third part adds `Kripke/ObserverSortal.agda` and the
+`EqualViewsMergeObservers` fixture with its valid prefix. The third part is
+*not yet AGDA-VERIFIED* under the pinned Agda 2.6.4.3. Its author checked it
+with Agda 2.6.3 only: the policy gate, the strict pass over all 34 source
+modules, all 28 semantic rejections, 11 valid prefixes and four mutation
+controls passed. The warning-location audit in `tests/check-proofs.sh` is
+specific to 2.6.4.3 and was not reproduced with 2.6.3. The hosted Proof
+Safety run on the pull request of the third part is its receipt. Exact scope
 is in link:docs/socratic-standpoint.adoc[]. The following paragraphs are
 receipts for the preceding corpus.
 
@@ -152,7 +157,7 @@ its 23 existing warning spans are checked separately against the exact manifest
 in `tests/check-proofs.sh`. A new, moved, or stale location fails the gate. The
 safe proofs check, but no Cubical transport-computation claim is made for those
 indexed eliminations, including `Kripke.Belief.believed`. The policy gate also
-compares all 33 source modules, 27 rejection fixtures, and four integration
+compares all 34 source modules, 28 rejection fixtures, and four integration
 witnesses with exact path manifests; rejects additional `OPTIONS` pragmas, proof
 escape hatches, and non-core imports; and verifies a generated negative
 control: `--safe` must reject a planted postulate with Agda's expected
@@ -314,14 +319,15 @@ external runtime or an unlisted mathematical correspondence.
 | Documentary comparison only; no imported owning definition
 
 | C-1
-| All 27 intended-invalid constructions are rejected for their
+| All 28 intended-invalid constructions are rejected for their
   enumerated semantic type mismatch. This is negative-control evidence, not a
   positive theorem.
 | TESTED — local receipt 2026-11-07; five new valid prefixes also accepted
   (24 fixtures). `ClassBlindProvesBlind` and its valid prefix passed in hosted
   run 47497853121. `LowKnowsAbove` and `PeerKnowsOtherPart` and their valid
-  prefixes were checked with Agda 2.6.3 on 2026-12-05 and await the hosted
-  2.6.4.3 run
+  prefixes passed in hosted run 47499177427. `EqualViewsMergeObservers` and
+  its valid prefix were checked with Agda 2.6.3 on 2026-12-05 and await the
+  hosted 2.6.4.3 run
 | `tests/check-rejections.sh`, `tests/reject/*.agda`
 
 | C-2
@@ -404,7 +410,7 @@ external runtime or an unlisted mathematical correspondence.
   only: no programs and no noninterference theorem. No lawful
   `IndexedAccessible` instance is built, because its transport laws would need
   function extensionality.
-| PROVEN: Agda 2.6.3 local check 2026-12-05; hosted 2.6.4.3 run pending
+| PROVEN: hosted run 47499177427 on `d1f0bde`, Agda 2.6.4.3
 | `Kripke/Observers.agda` (model 1)
 
 | SS-3
@@ -414,8 +420,22 @@ external runtime or an unlisted mathematical correspondence.
   not know it, and does not know everything that the other role knows. Equal
   views for both roles force equal states. Two roles and one cut only: no
   protocol, no messages and no claim about choreographic-types.
-| PROVEN: Agda 2.6.3 local check 2026-12-05; hosted 2.6.4.3 run pending
+| PROVEN: hosted run 47499177427 on `d1f0bde`, Agda 2.6.4.3
 | `Kripke/Observers.agda` (model 2)
+
+| SS-4
+| An observer sortal on a frame is a declared identity token for each
+  standpoint, with decidable equality, such that equal tokens imply equal
+  views. "Same observer" is an equivalence. The weight of two presentations
+  is 1 when they are the same observer and 2 when they are not; thus one
+  observer that is presented twice has weight 1. Equal views do not decide
+  the count: on one frame with two standpoints and equal views, one sortal
+  gives weight 2 and another sortal gives weight 1. The token is declared: no
+  claim that it is honest or that it cannot be forged. Two presentations
+  only: no count of a list or a set of observers. No programs.
+| PROVEN: Agda 2.6.3 local check 2026-12-05; hosted 2.6.4.3 run pending
+| `Kripke/ObserverSortal.agda`; the term "sortal" follows invariant-path
+  ADR-0001 (cited in link:docs/socratic-standpoint.adoc[])
 
 | C-4
 | The local retained-pair image is definitionally canonical `Echo` of the
@@ -496,7 +516,7 @@ graded. The scope notes in the audit note above (OS-1 decoder-relative, RS-1
 A later commit that changes a file in the receipt's manifests is not
 described by it. Row SS-1 was added on 2026-12-05, after this receipt and its
 census. The receipt does not describe SS-1, so SS-1 is `ungraded`. The same
-is true for SS-2 and SS-3.
+is true for SS-2, SS-3 and SS-4.
 
 The standards corpus has no repository-specific `epistemic-types` T3 stub. Its
 current theory mapping therefore governs: Agda is the source of truth, with
@@ -508,10 +528,11 @@ not inferred from the Mathesis grade.
 * Complete epistemic logic beyond the implemented constructive frame fragment,
   including any desired classical converses for 5 and D.
 * Soundness for data-dependent warrants; no global extraction rule is assumed.
-* For the Socratic standpoint: a criterion of identity for observers, a
-  restatement of absolute-zero's `is-OND` with a proved link to `Blind`, an
-  observer that persists across observations, and a link from the rank and
-  peer frames to `Blind` and to programs.
+* For the Socratic standpoint: a restatement of absolute-zero's `is-OND` with
+  a proved link to `Blind`, an observer that persists across observations, a
+  link from the rank and peer frames to `Blind` and to programs, a guarantee
+  that an identity token is honest, and a count for more than two
+  presentations.
 * Re-proof the dependence result against residual-evidence-types' owning
   definitions if that external correspondence is to be claimed.
 * Rational input or a proved common-denominator rescaling transport for the

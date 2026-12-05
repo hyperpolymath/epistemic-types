@@ -11,7 +11,7 @@ fixtures=(LyingVerifier ForgedAcceptance ReplayedArtifact ReplayedHolder \
   CollidingPartialRecovery PartialSuccessProvesImage \
   QueryIgnoresCollision QuerySuccessInventsSource ObserverRevealsSecret \
   OffImageStatusHidden ForgetfulResidueSufficient ClassBlindProvesBlind \
-  LowKnowsAbove PeerKnowsOtherPart)
+  LowKnowsAbove PeerKnowsOtherPart EqualViewsMergeObservers)
 expected_files=$(printf 'tests/reject/%s.agda\n' "${fixtures[@]}" | sort)
 actual_files=$(rg --files tests/reject -g '*.agda' | sort)
 [[ "$actual_files" == "$expected_files" ]] || { echo 'FAIL: rejection manifest differs from files'; exit 1; }
@@ -19,7 +19,7 @@ prefix_dir=$(mktemp -d)
 trap 'rm -rf "$prefix_dir"' EXIT
 for fixture in "${fixtures[@]}"; do
   case "$fixture" in
-    QueryIgnoresCollision|QuerySuccessInventsSource|ObserverRevealsSecret|OffImageStatusHidden|ForgetfulResidueSufficient|ReplayedHolder|UnderstatedBound|ClassBlindProvesBlind|LowKnowsAbove|PeerKnowsOtherPart)
+    QueryIgnoresCollision|QuerySuccessInventsSource|ObserverRevealsSecret|OffImageStatusHidden|ForgetfulResidueSufficient|ReplayedHolder|UnderstatedBound|ClassBlindProvesBlind|LowKnowsAbove|PeerKnowsOtherPart|EqualViewsMergeObservers)
       [[ $(rg -c '^-- EXPECTED-REJECTION$' "tests/reject/$fixture.agda") == 1 ]] || {
         printf 'FAIL: %s must have exactly one rejection boundary\n' "$fixture"
         exit 1
@@ -68,6 +68,7 @@ for fixture in "${fixtures[@]}"; do
     ClassBlindProvesBlind) expected="result != result'" ;;
     LowKnowsAbove) expected='u theirs != true' ;;
     PeerKnowsOtherPart) expected='snd u != true' ;;
+    EqualViewsMergeObservers) expected='false != .*true' ;;
   esac
   if [[ "$status" -ne 42 ]] || ! rg -q "$expected" <<< "$diagnostic" || \
       ! rg -q 'when checking' <<< "$diagnostic"; then
