@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= The Socratic standpoint
+:revdate: 2026-12-05
+
+A standpoint can know that something observes it. It can also know that it
+knows nothing of the view that the observer has of it. This note gives the
+exact scope of `src/EpistemicTypes/Kripke/Socratic.agda` (ledger row SS-1).
+
+== What is proved
+
+Part 1 is modal and uses `Kripke/Frame.agda` and `Kripke/Residual.agda`.
+
+* `residual-euclidean`: every residual frame is Euclidean.
+* `knows-not-knowing`: if `Holds P` fails at a standpoint, then
+  `Holds (¬ Holds P)` is true there. This is axiom 5 (negative introspection).
+* `socratic`: on the three-world model, read a world as "who watches me". The
+  standpoint knows that an observer is present (`presence`). For each
+  candidate, it knows that it has not identified that candidate.
+
+Part 2 gives two safety grades over `ObserverSafety.ObservationNI`.
+
+* `Blind`: noninterference against every view `see : Maybe T → O`, for every
+  observation type `O`.
+* `ClassBlind 𝒞`: noninterference against each view in a declared class `𝒞`.
+* `blind→transparent` and `transparent→blind`: `Blind` and noninterference
+  against the transparent view imply each other.
+* `blindForcesQueryAgreement`: `Blind` forces the query to agree on related
+  sources.
+* `blind→classBlind`: `Blind` implies `ClassBlind 𝒞` for every class.
+* `classBlind→blind`: a class that contains the transparent view gives
+  `Blind` back.
+* `constantClassBlind` and `privateNotBlind`: every recovery is `ClassBlind`
+  for the class of constant views, and the private-bit recovery of
+  `ObserverSafetyExamples` is not `Blind`. Thus the two grades are different.
+
+The fixture `tests/reject/ClassBlindProvesBlind.agda` checks the negative
+side. Its valid prefix accepts the class-level claim. The attempt to use that
+claim against an arbitrary view is rejected, because the view is not in the
+class.
+
+== What is not claimed
+
+* `Holds` is not factive. A residual frame is Euclidean and transitive, and it
+  is not reflexive in general. Row K-5 shows why this distinction is necessary.
+* A class-level claim is only as strong as its declared class. The constant
+  class makes `ClassBlind` true for every recovery.
+* `Blind` quantifies over every observation type, so it is in `Set₁`.
+* Nothing here counts observers or gives a criterion of identity for them.
+  Equal views do not make two observers one.
+* Nothing here models an observer that is above the standpoint in an order,
+  a peer observer, or an observer that persists across observations.
+
+== Documentary link: Observational Null Disclosure
+
+`absolute-zero` defines OND in `proofs/agda/OND.agda` at commit
+`00ae6fb462ebf50866eac9821f9b61bc8a72f307`:
+
+[source,agda]
+----
+is-OND : {Obs : Set} → (Exec → Obs) → Op → Set
+is-OND O o = ∀ (s1 s2 pub : ℕ) → O (run o s1 pub) ≡ O (run o s2 pub)
+----
+
+There, the observation model `O` is a required input, and a claim is relative
+to that declared `O`. `ClassBlind` has the same shape: the class `𝒞` is the
+declared part. `Blind` is the case where the standpoint declares nothing about
+the view. `constantClassBlind` is the matching caution: a weak declared model
+makes the property empty.
+
+This is a comparison of two definitions by a reader. This repository does not
+import `absolute-zero`, and no theorem here mentions `is-OND`. A restatement
+of `is-OND` with a proved link to `Blind` is an open obligation in
+`PROOF-STATUS.adoc`. OND-6 (conditional composition) is open in
+`absolute-zero`; the persistent observer is near that problem and is also
+open here.
+
+== Related work in the estate
+
+* `residual-evidence-types` owns `Candidate` and `Holds`. This repository
+  mirrors them as a `Box` (row K-6). It has no negative-introspection result.
+* `choreographic-types` has a party-indexed Kripke frame for one fragment and
+  one-observer "cannot know" witnesses. It has no theorem of mutual ignorance
+  between two peers.
+* `secret-types` proves noninterference for a fixed observer in a lattice.

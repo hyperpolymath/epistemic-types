@@ -25,6 +25,7 @@ expected_source_modules=(
   src/EpistemicTypes/Kripke/Frame.agda
   src/EpistemicTypes/Kripke/Indexed.agda
   src/EpistemicTypes/Kripke/Residual.agda
+  src/EpistemicTypes/Kripke/Socratic.agda
   src/EpistemicTypes/ObserverSafety.agda
   src/EpistemicTypes/ObserverSafetyExamples.agda
   src/EpistemicTypes/PartialRecovery.agda
@@ -43,6 +44,7 @@ expected_source_modules=(
 expected_rejection_fixtures=(
   tests/reject/AgentChangesAnchor.agda
   tests/reject/BeliefIsKnowledge.agda
+  tests/reject/ClassBlindProvesBlind.agda
   tests/reject/CollidingPartialRecovery.agda
   tests/reject/FakeFreshness.agda
   tests/reject/FinalStateProvesNoTouch.agda

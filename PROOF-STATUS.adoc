@@ -1,21 +1,33 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 = epistemic-types — proof status
-:revdate: 2026-11-07
+:revdate: 2026-12-05
 :toc:
 :sectnums:
 
 [abstract]
 This is the current, source-anchored verification record for the Agda
-formalisation. The authoritative positive tree contains *31 source modules* and
-the negative-control manifest contains *24 expected-rejection fixtures*. The
+formalisation. The authoritative positive tree contains *32 source modules* and
+the negative-control manifest contains *25 expected-rejection fixtures*. The
 query/observer/sufficiency extension adds six modules and five fixtures to the
-preceding 25-module/19-fixture corpus, retaining four isolated mutation controls. The
+preceding 25-module/19-fixture corpus, retaining four isolated mutation controls.
+The Socratic standpoint extension adds one module and one fixture to that
+31-module/24-fixture corpus. The
 source is constructive, builtins-only, map-only at its base interface, and has
 no postulates or proof escape hatches. Exact theorem scope and trust boundaries
 are recorded below; historical snapshots remain in `AFFIRMATION.adoc` and are
 not current inventory.
 
 == Status vocabulary
+
+The Socratic standpoint extension (2026-12-05) adds `Kripke/Socratic.agda` and
+the `ClassBlindProvesBlind` fixture with its valid prefix. It is *not yet
+AGDA-VERIFIED* under the pinned Agda 2.6.4.3. Its author checked it with Agda
+2.6.3 only: the policy gate, the strict pass over all 32 source modules, all 25
+semantic rejections, six valid prefixes and four mutation controls passed. The
+warning-location audit in `tests/check-proofs.sh` is specific to 2.6.4.3 and
+was not reproduced. The hosted Proof Safety run on the extension's pull request
+is the receipt. Exact scope is in link:docs/socratic-standpoint.adoc[]. The
+following paragraphs are receipts for the preceding corpus.
 
 The query/observer/sufficiency extension is locally *AGDA-VERIFIED*: 31 source
 modules, 24 semantic rejections, five new valid-prefix controls, four mutation
@@ -134,7 +146,7 @@ its 23 existing warning spans are checked separately against the exact manifest
 in `tests/check-proofs.sh`. A new, moved, or stale location fails the gate. The
 safe proofs check, but no Cubical transport-computation claim is made for those
 indexed eliminations, including `Kripke.Belief.believed`. The policy gate also
-compares all 31 source modules, 24 rejection fixtures, and four integration
+compares all 32 source modules, 25 rejection fixtures, and four integration
 witnesses with exact path manifests; rejects additional `OPTIONS` pragmas, proof
 escape hatches, and non-core imports; and verifies a generated negative
 control: `--safe` must reject a planted postulate with Agda's expected
@@ -296,10 +308,12 @@ external runtime or an unlisted mathematical correspondence.
 | Documentary comparison only; no imported owning definition
 
 | C-1
-| All 24 intended-invalid constructions are rejected for their
+| All 25 intended-invalid constructions are rejected for their
   enumerated semantic type mismatch. This is negative-control evidence, not a
   positive theorem.
 | TESTED — local receipt 2026-11-07; five new valid prefixes also accepted
+  (24 fixtures). `ClassBlindProvesBlind` and its valid prefix were checked with
+  Agda 2.6.3 on 2026-12-05 and await the hosted 2.6.4.3 run
 | `tests/check-rejections.sh`, `tests/reject/*.agda`
 
 | C-2
@@ -358,6 +372,20 @@ external runtime or an unlisted mathematical correspondence.
   that query. Stronger residue preserves adequacy. No bit/cost bound follows.
 | PROVEN — local receipt 2026-11-07
 | `ResidueSufficiency.agda`, `ResidueSufficiencyExamples.agda`
+
+| SS-1
+| Every residual frame is Euclidean, so `Holds` has negative introspection
+  (axiom 5); on the three-world model the standpoint knows an observer is
+  present and knows that it has identified none. `Blind` (noninterference
+  against every view) is equivalent by implications to transparent
+  noninterference and implies `ClassBlind` for every declared class; a class
+  that contains the transparent view gives `Blind` back. The constant class
+  is safe for every recovery, and the private-bit example is not `Blind`.
+  `Holds` is not factive; no observer is counted or identified; a persistent
+  observer is not modelled.
+| PROVEN: Agda 2.6.3 local check 2026-12-05; hosted 2.6.4.3 run pending
+| `Kripke/Socratic.agda`; link:docs/socratic-standpoint.adoc[scope and the
+  documentary OND link]
 
 | C-4
 | The local retained-pair image is definitionally canonical `Echo` of the
@@ -436,7 +464,8 @@ graded. The scope notes in the audit note above (OS-1 decoder-relative, RS-1
 "least" by definition) still apply to the graded rows.
 
 A later commit that changes a file in the receipt's manifests is not
-described by it.
+described by it. Row SS-1 was added on 2026-12-05, after this receipt and its
+census. The receipt does not describe SS-1, so SS-1 is `ungraded`.
 
 The standards corpus has no repository-specific `epistemic-types` T3 stub. Its
 current theory mapping therefore governs: Agda is the source of truth, with
@@ -448,6 +477,10 @@ not inferred from the Mathesis grade.
 * Complete epistemic logic beyond the implemented constructive frame fragment,
   including any desired classical converses for 5 and D.
 * Soundness for data-dependent warrants; no global extraction rule is assumed.
+* For the Socratic standpoint: an observer above the standpoint and a peer
+  observer, a criterion of identity for observers, a restatement of
+  absolute-zero's `is-OND` with a proved link to `Blind`, and an observer that
+  persists across observations.
 * Re-proof the dependence result against residual-evidence-types' owning
   definitions if that external correspondence is to be claimed.
 * Rational input or a proved common-denominator rescaling transport for the
