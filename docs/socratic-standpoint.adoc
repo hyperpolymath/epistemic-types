@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= The Socratic standpoint
+:revdate: 2026-12-05
+
+A standpoint can know that something observes it. It can also know that it
+knows nothing of the view that the observer has of it. This note gives the
+exact scope of `src/EpistemicTypes/Kripke/Socratic.agda` (ledger row SS-1) and
+of `src/EpistemicTypes/Kripke/Observers.agda` (ledger rows SS-2 and SS-3).
+
+== What is proved
+
+Part 1 is modal and uses `Kripke/Frame.agda` and `Kripke/Residual.agda`.
+
+* `residual-euclidean`: every residual frame is Euclidean.
+* `knows-not-knowing`: if `Holds P` fails at a standpoint, then
+  `Holds (¬ Holds P)` is true there. This is axiom 5 (negative introspection).
+* `socratic`: on the three-world model, read a world as "who watches me". The
+  standpoint knows that an observer is present (`presence`). For each
+  candidate, it knows that it has not identified that candidate.
+
+Part 2 gives two safety grades over `ObserverSafety.ObservationNI`.
+
+* `Blind`: noninterference against every view `see : Maybe T → O`, for every
+  observation type `O`.
+* `ClassBlind 𝒞`: noninterference against each view in a declared class `𝒞`.
+* `blind→transparent` and `transparent→blind`: `Blind` and noninterference
+  against the transparent view imply each other.
+* `blindForcesQueryAgreement`: `Blind` forces the query to agree on related
+  sources.
+* `blind→classBlind`: `Blind` implies `ClassBlind 𝒞` for every class.
+* `classBlind→blind`: a class that contains the transparent view gives
+  `Blind` back.
+* `constantClassBlind` and `privateNotBlind`: every recovery is `ClassBlind`
+  for the class of constant views, and the private-bit recovery of
+  `ObserverSafetyExamples` is not `Blind`. Thus the two grades are different.
+
+The fixture `tests/reject/ClassBlindProvesBlind.agda` checks the negative
+side. Its valid prefix accepts the class-level claim. The attempt to use that
+claim against an arbitrary view is rejected, because the view is not in the
+class.
+
+== Two models of the observer
+
+`Kripke/Observers.agda` gives two models of who observes the standpoint. Both
+frames are reflexive, transitive and Euclidean. Thus knowledge in these models
+is factive, and axiom 5 applies.
+
+Model 1 is the observer above (row SS-2). Cells have a label in an abstract
+preorder of ranks (`Access.Preorder`). A rank sees the cells at or below it.
+
+* `above-sees-mine`, `above-refines`, `knows-mono`: a higher rank sees every
+  cell that a lower rank sees, and it knows everything that the lower rank
+  knows.
+* `hidden-not-known`: a rank does not know a cell on which two states that it
+  cannot tell apart disagree.
+* Two-rank instance: `above-knows-mine`, `cannot-know-above`, `socratic-above`
+  and `above-knows-my-ignorance`. The low rank knows that it does not know the
+  high cell. The high rank knows the low cell, and it knows that ignorance.
+
+Model 2 is the peer (row SS-3). A state is a pair. The left role sees the
+first part and the right role sees the second part.
+
+* `left-knows-own`, `right-knows-own`: each role knows its own part.
+* `left-cannot-know-right`, `right-cannot-know-left`: given two distinct
+  values of the other part, a role cannot know that part.
+* `socratic-left`, `socratic-right`: given two distinct values of the other
+  part, each role knows that it does not know that part.
+* `left-not-above-right`, `right-not-above-left`: given two distinct values
+  of the other part, neither role knows everything that the other role knows.
+* `jointly-fixed`: states that both roles cannot tell apart are equal. Two
+  views that each hide a part can show everything together.
+
+The fixtures `LowKnowsAbove` and `PeerKnowsOtherPart` check the negative side
+of each model.
+
+These models compare states only. They have no programs, no messages and no
+noninterference theorem. `secret-types` owns noninterference for a lattice of
+observers. `choreographic-types` owns the party-indexed frame for protocols.
+This repository imports neither.
+
+== What is not claimed
+
+* `Holds` is not factive. A residual frame is Euclidean and transitive, and it
+  is not reflexive in general. Row K-5 shows why this distinction is necessary.
+* A class-level claim is only as strong as its declared class. The constant
+  class makes `ClassBlind` true for every recovery.
+* `Blind` quantifies over every observation type, so it is in `Set₁`.
+* Nothing here counts observers or gives a criterion of identity for them.
+  Equal views do not make two observers one.
+* Nothing here models an observer that persists across observations.
+* No theorem links the rank frame or the peer frame to `Blind`.
+
+== Documentary link: Observational Null Disclosure
+
+`absolute-zero` defines OND in `proofs/agda/OND.agda` at commit
+`00ae6fb462ebf50866eac9821f9b61bc8a72f307`:
+
+[source,agda]
+----
+is-OND : {Obs : Set} → (Exec → Obs) → Op → Set
+is-OND O o = ∀ (s1 s2 pub : ℕ) → O (run o s1 pub) ≡ O (run o s2 pub)
+----
+
+There, the observation model `O` is a required input, and a claim is relative
+to that declared `O`. `ClassBlind` has the same shape: the class `𝒞` is the
+declared part. `Blind` is the case where the standpoint declares nothing about
+the view. `constantClassBlind` is the matching caution: a weak declared model
+makes the property empty.
+
+This is a comparison of two definitions by a reader. This repository does not
+import `absolute-zero`, and no theorem here mentions `is-OND`. A restatement
+of `is-OND` with a proved link to `Blind` is an open obligation in
+`PROOF-STATUS.adoc`. OND-6 (conditional composition) is open in
+`absolute-zero`; the persistent observer is near that problem and is also
+open here.
+
+== Related work in the estate
+
+* `residual-evidence-types` owns `Candidate` and `Holds`. This repository
+  mirrors them as a `Box` (row K-6). It has no negative-introspection result.
+* `choreographic-types` has a party-indexed Kripke frame for one fragment and
+  one-observer "cannot know" witnesses. It has no theorem of mutual ignorance
+  between two peers.
+* `secret-types` proves noninterference for a fixed observer in a lattice.

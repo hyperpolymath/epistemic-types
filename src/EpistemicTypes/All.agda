@@ -17,6 +17,8 @@ import EpistemicTypes.QueryRecovery
 import EpistemicTypes.QueryRecoveryExamples
 import EpistemicTypes.ObserverSafety
 import EpistemicTypes.ObserverSafetyExamples
+import EpistemicTypes.Kripke.Socratic
+import EpistemicTypes.Kripke.Observers
 import EpistemicTypes.ResidueSufficiency
 import EpistemicTypes.ResidueSufficiencyExamples
 -- Imported (checked) but NOT re-exported publicly: ReadConsistency keeps
