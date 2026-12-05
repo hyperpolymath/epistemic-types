@@ -232,7 +232,7 @@ This is a prototype, not a complete epistemic logic. The following are **intenti
 
 [source,bash]
 ----
-just check  # policy guard + 34 positive modules + 28 expected rejections + 4 mutation controls
+just check  # policy guard + 35 positive modules + 29 expected rejections + 4 mutation controls
 ----
 
 `just check` calls `scripts/check.sh`: it uses a local `agda` when one is on

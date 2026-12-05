@@ -5,8 +5,9 @@
 A standpoint can know that something observes it. It can also know that it
 knows nothing of the view that the observer has of it. This note gives the
 exact scope of `src/EpistemicTypes/Kripke/Socratic.agda` (ledger row SS-1),
-of `src/EpistemicTypes/Kripke/Observers.agda` (ledger rows SS-2 and SS-3) and
-of `src/EpistemicTypes/Kripke/ObserverSortal.agda` (ledger row SS-4).
+of `src/EpistemicTypes/Kripke/Observers.agda` (ledger rows SS-2 and SS-3),
+of `src/EpistemicTypes/Kripke/ObserverSortal.agda` (ledger row SS-4) and
+of `src/EpistemicTypes/Kripke/NullDisclosure.agda` (ledger row SS-5).
 
 == What is proved
 
@@ -126,8 +127,10 @@ is documentary.
   set of observers.
 * Nothing here models an observer that persists across observations.
 * No theorem links the rank frame or the peer frame to `Blind`.
+* The restated `is-OND` is a copy by hand. No tool compares it with the
+  definition in `absolute-zero`.
 
-== Documentary link: Observational Null Disclosure
+== Observational Null Disclosure: restatement and link
 
 `absolute-zero` defines OND in `proofs/agda/OND.agda` at commit
 `00ae6fb462ebf50866eac9821f9b61bc8a72f307`:
@@ -144,12 +147,39 @@ declared part. `Blind` is the case where the standpoint declares nothing about
 the view. `constantClassBlind` is the matching caution: a weak declared model
 makes the property empty.
 
-This is a comparison of two definitions by a reader. This repository does not
-import `absolute-zero`, and no theorem here mentions `is-OND`. A restatement
-of `is-OND` with a proved link to `Blind` is an open obligation in
-`PROOF-STATUS.adoc`. OND-6 (conditional composition) is open in
-`absolute-zero`; the persistent observer is near that problem and is also
-open here.
+`Kripke/NullDisclosure.agda` (row SS-5) makes this comparison a theorem. Part
+1 of that module restates `Memory`, `inj`, `Op`, `Exec`, `run`, `is-OND`,
+`O-out`, `O-time` and `O-all` with builtins only. The original uses
+agda-stdlib, which this repository does not permit. The restatement was made
+by hand, and this repository does not import `absolute-zero`.
+
+Part 2 reads an operation `o` as the query `exec o` on an input (secret,
+public). Two inputs are related (`SamePublic`) when their public parts are
+equal. For every recovery `rec` of that query:
+
+* `ond→ni` and `ni→ond`: a declared model `O` is OND exactly when the view
+  `mapMaybe O` is noninterferent.
+* `blind→ond`: `Blind` gives OND under every observation model.
+* `ond-all→blind`: OND under `O-all`, the model that shows the whole
+  execution, gives `Blind`.
+* `classBlind→ond`: `ClassBlind 𝒞` gives OND under `O` when the class `𝒞`
+  contains the view `mapMaybe O`.
+
+Part 3 shows that Part 2 is not empty. `execRecovery` gives a recovery for
+every operation: the public input is visible and the secret is the residue.
+`skipBlind` shows that the operation that does nothing is `Blind`. The
+operation `leaky-cno` changes no state, and its time is the secret.
+`leakyOutOND` accepts it for the output model, `leakyNotTimeOND` rejects it
+for the time model, and `leakyNotBlind` shows that it is not `Blind`.
+
+The fixture `tests/reject/OutputModelProvesTimeModel.agda` checks the negative
+side. Its valid prefix accepts the claim for the output model. The same proof
+for the time model is rejected.
+
+Only OND-1 (the definition) is restated. OND-2 to OND-5 are not restated
+here, although `skipBlind` and `leaky-cno` are near OND-2 and OND-3. OND-6
+(conditional composition) is open in `absolute-zero`; the persistent observer
+is near that problem and is also open here.
 
 == Related work in the estate
 

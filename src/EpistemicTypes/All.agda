@@ -20,6 +20,7 @@ import EpistemicTypes.ObserverSafetyExamples
 import EpistemicTypes.Kripke.Socratic
 import EpistemicTypes.Kripke.Observers
 import EpistemicTypes.Kripke.ObserverSortal
+import EpistemicTypes.Kripke.NullDisclosure
 import EpistemicTypes.ResidueSufficiency
 import EpistemicTypes.ResidueSufficiencyExamples
 -- Imported (checked) but NOT re-exported publicly: ReadConsistency keeps
