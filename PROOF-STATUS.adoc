@@ -228,61 +228,71 @@ external runtime or an unlisted mathematical correspondence.
   accessibility capabilities remain separate records. No generic `bind` or
   `extract` exists.
 | PROVEN
-| `Base.agda`, `Access.agda`
+| `Base.agda:Modality`, `LawfulModality`, `FactiveModality`,
+  `BeliefModality`, `ReturnModality`, `Access.agda:AccessibleModality`
 
 | L-2
 | Warrant evidence does not imply its claim. Extraction requires the separate
   `SoundWarrant.sound` field; concrete contradiction witnesses refute generic
   reflection for belief and warrant.
 | PROVEN
-| `Warrant.agda`, `Examples.agda`
+| `Warrant.agda:Warrant`, `SoundWarrant`,
+  `Examples.agda:no-polymorphic-belief-reflection`,
+  `no-polymorphic-epi-reflection`
 
 | L-3
 | Proof transport derives `Meaning holder artifact claim` only from an accepted
   sound checker. Transmission moves bytes to a receipt, not proofhood; public
   transfer and designated-holder transfer have distinct premises.
 | PROVEN
-| `ProofTransport.agda`, `ProofTransportExample.agda`
+| `ProofTransport.agda:Boundary`, `opaqueNotCertifying`,
+  `ProofTransportExample.agda:aliceProofHasMeaning`,
+  `bobHasNoDesignatedChecker`, `bobPublicProof`, `falseClaimHasNoProof`
 
 | L-4
 | Pure finite store histories tie reads to indexed contents; writes stale old
   caches; synchronisation restores model-level freshness; fact transport needs
   an explicit stability proof.
 | PROVEN
-| `ReadConsistency.agda`, `ContinuityExamples.agda`
+| `ReadConsistency.agda:writeStalesCache`, `writeInvalidatesFreshness`,
+  `syncRestoresFresh`, `transportFact`, `ContinuityExamples.agda`
 
 | L-5
 | Echo residue certificates, source compatibility, recovery, migration,
   collision obstruction, and measured upper bounds are separate. Echo is not a
   resource instance and the epistemic modality is not collapsed into Echo.
 | PROVEN
-| `EchoBridge.agda`, `ContinuityExamples.agda`
+| `EchoBridge.agda:Recovery`, `Migration`, `collisionForbidsMigration`,
+  `BoundedEcho`, `ContinuityExamples.agda`
 
 | L-6
 | The finite-day `SurrealAccess` instance supports bound weakening and preserves
   residue data. It is not the Conway proper class and proves no physical-cost
   statement.
 | PROVEN
-| `SurrealBridge.agda`
+| `SurrealBridge.agda:daySurrealAccess`, `surrealEchoKnowledge`,
+  `no-surreal-belief-reflection`
 
 | L-7
 | The order-generic RapidNJ Q-criterion row bound and generated skip warrant are
   proved over `OrderedGroup`; the integer instance and worked scan discharge
   that scope.
 | PROVEN
-| `Applications/*.agda`
+| `Applications/QCriterion.agda:qBound-≤-Q`, `noBetter-weaken`,
+  `Applications/RapidNJSkip.agda:skip-sound`, `skip-generates-knowledge`;
+  the rest of `Applications/*.agda`
 
 | K-1
 | World-indexed modalities and the one-world reduction `toModality`; this is a
   construction, not a formal impossibility theorem about every alternative
   encoding in the unindexed API.
 | PROVEN
-| `Kripke/Indexed.agda`
+| `Kripke/Indexed.agda:IndexedModality`, `toModality`
 
 | K-2
 | `Frame`, `Box`, and its map action.
 | PROVEN
-| `Kripke/Frame.agda`
+| `Kripke/Frame.agda:Frame`, `Box`, `box`
 
 | K-3
 | Constructively: reflexive iff the `Box` T/factivity map exists; transitive iff
@@ -301,19 +311,21 @@ external runtime or an unlisted mathematical correspondence.
   epistemic-types `Warrant` for a proposition false at the current world; no
   soundness map for that evidence exists.
 | PROVEN
-| `Kripke/Belief.agda`
+| `Kripke/Belief.agda:warrant`, `false-at-w₀`, `no-sound-warrant`,
+  `not-reflexive`
 
 | K-6
 | Residual candidates are represented as a `Box`; a three-world witness proves
   presence without identification.
 | PROVEN
-| `Kripke/Residual.agda`
+| `Kripke/Residual.agda:residualFrame`, `presence`, `no-identification`
 
 | K-7
 | Two contexts can have pointwise-equivalent candidate interpretations while
   proper dependence differs, in the local faithful mirror.
 | PROVEN
-| `Kripke/Dependence.agda`
+| `Kripke/Dependence.agda:same-candidates`, `properly-in-Γ₂`,
+  `not-properly-in-Γ₁`
 
 | K-8
 | The local dependence mirror is propositionally identical to
@@ -350,7 +362,10 @@ external runtime or an unlisted mathematical correspondence.
   observation fibre. Certificate,
   empty-source and off-image controls delimit the contract.
 | PROVEN — local receipt 2026-11-07
-| `tests/integration/CanonicalRecovery.agda`, `RecoveryExamples.agda`;
+| `tests/integration/CanonicalRecovery.agda:toExactRecovery`,
+  `fromExactRecovery`, `fromToRecovery`, `toFromExactRecovery`,
+  `recoveryFiniteFibreBound`, `recoveryForbidsResidueCollision`,
+  `RecoveryExamples.agda`;
   link:docs/echo-recovery-adapter.adoc[assumptions and verification scope]
 
 | PR-1
@@ -358,7 +373,9 @@ external runtime or an unlisted mathematical correspondence.
   constructs partial recovery; an explicit source fallback totalizes it.
   Empty-source and collision counterexamples delimit those constructions.
 | PROVEN — local receipt 2026-11-07
-| `PartialRecovery.agda`, `PartialRecoveryExamples.agda`
+| `PartialRecovery.agda:partialSeparates`, `totalToPartial`,
+  `partialToTotal`, `PartialRecoveryExamples.agda:noEmptyTotal`,
+  `noCollidingPartial`
 
 | PR-2
 | Partial recovery plus separate success soundness constructs separation and
@@ -366,7 +383,8 @@ external runtime or an unlisted mathematical correspondence.
   partial recovery. These are mutual existence implications, not inverse
   record equalities; all carriers are Set and fibres are untruncated.
 | PROVEN — local receipt 2026-11-07
-| `PartialRecovery.agda`; link:docs/partial-recovery.adoc[exact assumptions]
+| `PartialRecovery.agda:soundPartialDecidesImage`, `fromImageDecision`,
+  `imageDecisionSound`; link:docs/partial-recovery.adoc[exact assumptions]
 
 | QR-1
 | Query recovery implies fibre constancy; an explicit image decision and
@@ -374,7 +392,9 @@ external runtime or an unlisted mathematical correspondence.
   converse image decision; compatible-source query agreement follows from
   adequacy. Universal extraction without that evidence would decide every Set.
 | PROVEN — local receipt 2026-11-07
-| `QueryRecovery.agda`, `QueryRecoveryExamples.agda`
+| `QueryRecovery.agda:queryConstant`, `fromQueryImageDecision`,
+  `soundQueryDecidesImage`, `successfulQueryAgrees`,
+  `QueryRecoveryExamples.agda:unrestrictedExtractionDecidesEveryType`
 
 | OS-1
 | For generated pairs and a supplied result observer/source relation,
@@ -382,14 +402,18 @@ external runtime or an unlisted mathematical correspondence.
   Transparent full recovery forces related sources equal. Arbitrary visible
   requests can have different success statuses; this is not private leakage.
 | PROVEN — local receipt 2026-11-07
-| `ObserverSafety.agda`, `ObserverSafetyExamples.agda`
+| `ObserverSafety.agda:releaseInvariantToNI`, `niToReleaseInvariant`,
+  `fullRecoveryNIForcesEquality`,
+  `ObserverSafetyExamples.agda:requestStatusDifference`
 
 | RS-1
 | Total residue simulation relative to visible data is a preorder. The query
   residue is adequate and least among residues admitting total Migration for
   that query. Stronger residue preserves adequacy. No bit/cost bound follows.
 | PROVEN — local receipt 2026-11-07
-| `ResidueSufficiency.agda`, `ResidueSufficiencyExamples.agda`
+| `ResidueSufficiency.agda:relativeRefl`, `relativeTrans`,
+  `queryResidueAdequate`, `queryResidueLeast`, `migrateWithMoreResidue`,
+  `ResidueSufficiencyExamples.agda`
 
 | SS-1
 | Every residual frame is Euclidean, so `Holds` has negative introspection
@@ -462,7 +486,9 @@ external runtime or an unlisted mathematical correspondence.
   retained-pair function. Conversions preserve the source and equality path;
   the canonical image decision constructs the checked finite partial decoder.
 | PROVEN — local receipt 2026-11-07
-| `tests/integration/CanonicalPartialRecovery.agda`, `RecoveryExamples.agda`
+| `tests/integration/CanonicalPartialRecovery.agda:toCanonicalImage`,
+  `fromCanonicalImage`, `imageRoundtrip`, `fromCanonicalDecision`,
+  `RecoveryExamples.agda:canonicalPartial`
 |===
 
 == External pinned evidence, not local closure
