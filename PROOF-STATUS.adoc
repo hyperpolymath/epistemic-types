@@ -156,7 +156,7 @@ The core gate invokes its Agda entry points with the canonical theory profile
 --no-guardedness`. Core positive checks use `--no-libraries --double-check
 --ignore-interfaces -W error`. Agda 2.6.4.3's
 `UnsupportedIndexedMatch` category is disabled in that strict pass only because
-its 23 existing warning spans are checked separately against the exact manifest
+its 21 existing warning spans are checked separately against the exact manifest
 in `tests/check-proofs.sh`. A new, moved, or stale location fails the gate. The
 safe proofs check, but no Cubical transport-computation claim is made for those
 indexed eliminations, including `Kripke.Belief.believed`. The policy gate also
@@ -171,7 +171,7 @@ The separate integration command uses the existing
 integration module additionally declares `--exact-split --no-sized-types
 --no-guardedness` locally; those options are not imposed globally on the
 standard library. Its inherited `UnsupportedIndexedMatch` exemption is not
-bounded by the core's 23-span manifest. The expanded recovery closure has its
+bounded by the core's 21-span manifest. The expanded recovery closure has its
 own recorded unsuppressed diagnostic check; see
 link:docs/echo-recovery-adapter.adoc[the integration receipt and limitations].
 

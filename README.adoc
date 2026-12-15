@@ -261,7 +261,7 @@ agda --no-libraries --safe --without-K --cubical-compatible \
 ----
 
 Agda 2.6.4.3's `UnsupportedIndexedMatch` category is disabled in the strict
-pass, then rerun without warnings-as-errors and compared with the exact 23-span
+pass, then rerun without warnings-as-errors and compared with the exact 21-span
 manifest in `tests/check-proofs.sh`. A warning at a new location, or a stale
 manifest entry, fails the gate. The proofs check in safe mode; the repository
 does not claim that those indexed eliminations compute when applied to Cubical
