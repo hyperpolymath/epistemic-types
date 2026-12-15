@@ -22,7 +22,7 @@ current proof coverage is extended by this change.
   applications, and Kripke -- is checked with Agda 2.6.4.3 under explicit
   `--safe --without-K --cubical-compatible`, internal double checking and
   warnings as errors. The `UnsupportedIndexedMatch` category is accepted only
-  at the 23 exact source spans in `tests/check-proofs.sh`; no Cubical
+  at the 21 exact source spans in `tests/check-proofs.sh`; no Cubical
   transport-computation claim is made for those eliminations.
 * Thirteen deliberate rejection fixtures must fail for their intended type
   mismatch.

@@ -13,7 +13,7 @@ It uses Agda 2.6.4.3 with explicit
 `--safe --without-K --cubical-compatible --exact-split --no-sized-types
 --no-guardedness --double-check --ignore-interfaces -W error --no-libraries`.
 The strict pass disables `UnsupportedIndexedMatch`, then a second pass requires
-that category to occur at exactly the 23 reviewed spans listed in
+that category to occur at exactly the 21 reviewed spans listed in
 `tests/check-proofs.sh`; a new, moved, or stale warning fails. The proofs remain
 safe, but those indexed eliminations are not claimed to compute when applied to
 Cubical transports. The policy preflight compares exactly 22 source paths, 13

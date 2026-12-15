@@ -32,8 +32,6 @@ allowed_unsupported_locations=(
   "src/EpistemicTypes/Applications/SortedRow.agda:58,3-59,54"
   "src/EpistemicTypes/Applications/SortedRow.agda:78,3-82,24"
   "src/EpistemicTypes/ContinuityExamples.agda:174,3-33"
-  "src/EpistemicTypes/EchoBridge.agda:156,1-157,49"
-  "src/EpistemicTypes/EchoBridge.agda:168,1-169,58"
   "src/EpistemicTypes/Examples.agda:36,1-40,33"
   "src/EpistemicTypes/Kripke/Belief.agda:32,1-23"
   "src/EpistemicTypes/Kripke/Dependence.agda:76,1-77,67"

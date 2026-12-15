@@ -152,9 +152,37 @@ data _≤ℕ_ : Nat -> Nat -> Set where
 -- declared here, where it is defined.
 infix 4 _≤ℕ_
 
+-- Inversions of _≤ℕ_ and _≤G_ go through functions on the indices (pred, a
+-- zero test, a finiteness test) and match each proof at variable indices.
+-- Matching `suc≤ q` against `suc b ≤ℕ c` instead needs the injectivity of
+-- suc, which --cubical-compatible reports as UnsupportedIndexedMatch.
+private
+  data Unit : Set where
+    unit : Unit
+
+  impossible : {A : Set} -> Impossible -> A
+  impossible ()
+
+  predℕ : Nat -> Nat
+  predℕ zero    = zero
+  predℕ (suc n) = n
+
+  IsZero : Nat -> Set
+  IsZero zero    = Unit
+  IsZero (suc _) = Impossible
+
+  ≤ℕ-pred : {m n : Nat} -> m ≤ℕ n -> predℕ m ≤ℕ predℕ n
+  ≤ℕ-pred zero≤    = zero≤
+  ≤ℕ-pred (suc≤ p) = p
+
+  ≤ℕ-zero : {m n : Nat} -> m ≤ℕ n -> IsZero n -> IsZero m
+  ≤ℕ-zero zero≤    _ = unit
+  ≤ℕ-zero (suc≤ _) z = z
+
 ≤ℕ-trans : {a b c : Nat} -> a ≤ℕ b -> b ≤ℕ c -> a ≤ℕ c
 ≤ℕ-trans zero≤ _ = zero≤
-≤ℕ-trans (suc≤ p) (suc≤ q) = suc≤ (≤ℕ-trans p q)
+≤ℕ-trans {c = zero}  (suc≤ p) q = impossible (≤ℕ-zero q unit)
+≤ℕ-trans {c = suc c} (suc≤ p) q = suc≤ (≤ℕ-trans p (≤ℕ-pred q))
 
 ≤ℕ-plus : (a b : Nat) -> a ≤ℕ (a + b)
 ≤ℕ-plus zero b = zero≤
@@ -164,9 +192,29 @@ data _≤G_ : Grade -> Grade -> Set where
   finite≤ : {m n : Nat} -> m ≤ℕ n -> finite m ≤G finite n
   top≤    : {g : Grade} -> g ≤G infinity
 
+private
+  IsFinite : Grade -> Set
+  IsFinite (finite _) = Unit
+  IsFinite infinity   = Impossible
+
+  finPart : Grade -> Nat
+  finPart (finite n) = n
+  finPart infinity   = zero
+
+  -- Below a finite grade: finite, and below it in the naturals.
+  data FiniteBelow (a b : Grade) : Set where
+    below : IsFinite a -> finPart a ≤ℕ finPart b -> FiniteBelow a b
+
+  ≤G-finite : {a b : Grade} -> a ≤G b -> IsFinite b -> FiniteBelow a b
+  ≤G-finite (finite≤ p) _ = below unit p
+  ≤G-finite top≤        z = impossible z
+
 ≤G-trans : {a b c : Grade} -> a ≤G b -> b ≤G c -> a ≤G c
 ≤G-trans _ top≤ = top≤
-≤G-trans (finite≤ p) (finite≤ q) = finite≤ (≤ℕ-trans p q)
+≤G-trans {a = finite m} p (finite≤ q) with ≤G-finite p unit
+... | below _ p' = finite≤ (≤ℕ-trans p' q)
+≤G-trans {a = infinity} p (finite≤ q) with ≤G-finite p unit
+... | below z _ = impossible z
 
 ≤G-plus : (a b : Grade) -> a ≤G gradePlus a b
 ≤G-plus (finite a) (finite b) = finite≤ (≤ℕ-plus a b)
